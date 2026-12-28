@@ -15,6 +15,20 @@ from storage import (
 )
 
 
+def test_portable_and_store_data_are_separate(tmp_path, monkeypatch):
+    import storage
+
+    root = tmp_path / "install"
+    local = tmp_path / "LocalState"
+    monkeypatch.setattr(storage, "_package_local_folder", lambda: None)
+    assert storage.default_data_dir(root) == root / "data"
+    monkeypatch.setattr(storage, "_package_local_folder", lambda: local)
+    target = storage.default_data_dir(root) / "session.json"
+    storage.write_json_atomic(target, {"ok": True})
+    assert storage.read_json_safe(local / "data" / "session.json") == {"ok": True}
+    assert not root.exists()
+
+
 def test_read_json_safe_rejects_oversized_and_corrupt_files(tmp_path):
     big = tmp_path / "big.json"
     big.write_bytes(b"{" + b" " * (MAX_JSON_BYTES + 10) + b"}")

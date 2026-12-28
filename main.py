@@ -85,6 +85,7 @@ from load_parser import parse_dat_insights, parse_dat_text
 from storage import (
     DEFAULT_QUICK_COMMODITIES,
     DraftStore,
+    default_data_dir,
     HistoryStore,
     clear_session_state,
     is_valid_draft_id,
@@ -216,7 +217,7 @@ class MainWindow(QMainWindow):
         self.setWindowIcon(icon('scan', '#007AFF', 32))
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setAcceptDrops(True)
-        self.data_dir = Path(data_dir) if data_dir else APP_ROOT / 'data'
+        self.data_dir = Path(data_dir) if data_dir else default_data_dir(APP_ROOT)
         self.draft_store = DraftStore(self.data_dir)
         self.history_store = HistoryStore(self.data_dir)
         self.dark = False

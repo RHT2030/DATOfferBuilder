@@ -19,6 +19,28 @@ MAX_JSON_BYTES = 5_000_000
 DEFAULT_QUICK_COMMODITIES = ["FAK", "Freight of All Kinds", "General Freight", "Unknown"]
 
 
+def _package_local_folder() -> Path | None:
+    if os.name != "nt":
+        return None
+    import ctypes
+
+    # Probe package identity before importing WinRT on the portable startup path.
+    length = ctypes.c_uint32()
+    status = ctypes.windll.kernel32.GetCurrentPackageFullName(ctypes.byref(length), None)
+    if status == 15700:  # APPMODEL_ERROR_NO_PACKAGE
+        return None
+    if status != 122:  # ERROR_INSUFFICIENT_BUFFER means the package name exists.
+        raise ctypes.WinError(status)
+    from winsdk.windows.storage import ApplicationData
+
+    return Path(ApplicationData.current.local_folder.path)
+
+
+def default_data_dir(app_root: Path) -> Path:
+    """MSIX installations are read-only. Portable copies keep data beside the EXE."""
+    return (_package_local_folder() or app_root) / "data"
+
+
 def is_valid_draft_id(value: object) -> bool:
     """Allow only internally generated 32-char lowercase hex identifiers."""
     text = str(value or "")

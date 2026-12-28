@@ -56,6 +56,7 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    version='distribution/version.txt',
     icon=['assets/app.ico'],
 )
 if not options.single_file:

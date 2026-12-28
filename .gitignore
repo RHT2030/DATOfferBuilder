@@ -41,9 +41,5 @@ _internal/
 *.pyd
 Thumbs.db
 
-# Reviewed site artwork and previews only
-!design-previews/media/road.webp
-!design-previews/media/ink.webp
-!design-previews/media/review.webp
-!design-previews/media/view-[1-5].webp
+# Reviewed site screenshot only
 !website/media/review.webp

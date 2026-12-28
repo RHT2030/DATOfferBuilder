@@ -6,6 +6,8 @@ Turn a freight posting into a load offer you can check and copy. Paste a screens
 
 ![Example load showing the route, schedule, deadhead, rate controls and offer preview](docs/review.png)
 
+[Code signing policy](https://rht2030.github.io/DATOfferBuilder/signing.html) · [Privacy policy](https://rht2030.github.io/DATOfferBuilder/privacy.html)
+
 ## Get started
 
 1. On Windows 10 or 11 x64, extract the **entire ZIP** to a writable folder. Open `DATOfferBuilder.exe` and keep `_internal` beside it. The portable download includes Python and Qt. The executable is unsigned.
@@ -36,6 +38,8 @@ Preferences, optional drafts, copied offers and the last working session are sto
 
 To upgrade, close the app, back up `data`, and extract the new release into a fresh folder. Copy only your existing `data` folder beside the new executable. Verify the update before removing your backup.
 
+To uninstall the portable version, close it and remove its extracted folder after backing up any records you want to keep. Remove any shortcuts you created. Store test builds use a separate per-user LocalState folder. Windows removes that local data on uninstall.
+
 ## Build from source
 
 Use 64-bit Python 3.11 and PowerShell on Windows. Run these commands from the repository root.
@@ -53,6 +57,6 @@ To run the tests or build the portable folder, use the following commands. The b
 .\build.ps1
 ```
 
-See [contributing](CONTRIBUTING.md) for the test data policy. The application code is available under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY.md) for runtime and font licenses.
+See the [MSIX packaging instructions](distribution/README.md) for Microsoft Store builds. See [contributing](CONTRIBUTING.md) for the test data policy. The application code is available under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY.md) for runtime and font licenses.
 
 Created by Rahmat Rezaei. This independent project is unaffiliated with DAT Freight & Analytics.

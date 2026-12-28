@@ -27,3 +27,20 @@ jobs:
       - run: python -m pip install -r requirements-lock.txt
       - run: python -m pip check
       - run: python -B -m pytest tests -q -p no:cacheprovider
+      - name: Build unsigned Windows application from the tested commit
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: python -B -m PyInstaller --noconfirm DATOfferBuilder.spec
+      - name: Verify signing metadata and stage the app executable only
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: pwsh
+        run: |
+          $info = (Get-Item dist/DATOfferBuilder/DATOfferBuilder.exe).VersionInfo
+          if ($info.ProductName -ne 'DAT Offer Builder' -or $info.OriginalFilename -ne 'DATOfferBuilder.exe') { throw 'Unexpected product' }
+          if ($info.ProductVersion -ne $info.FileVersion -or !(Select-String -Quiet -SimpleMatch "APP_VERSION = '$($info.ProductVersion)'" main.py)) { throw 'Inconsistent version' }
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: DATOfferBuilder-unsigned-x64
+          path: dist/DATOfferBuilder/DATOfferBuilder.exe
+          if-no-files-found: error
+          retention-days: 7
