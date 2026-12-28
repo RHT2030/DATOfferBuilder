@@ -2,7 +2,7 @@
 
 Turn a freight posting into a load offer you can check and copy. Paste a screenshot or text, review pickup and delivery times, compare all-in and loaded rates per mile, then copy the offer into your dispatch conversation.
 
-**[Download for Windows x64](https://github.com/RHT2030/DATOfferBuilder/releases/latest/download/DATOfferBuilder-Windows-x64.zip)** · [Release notes and checksum](https://github.com/RHT2030/DATOfferBuilder/releases/latest) · [Build from source](#build-from-source)
+**[Download for Windows x64](https://github.com/RHT2030/DATOfferBuilder/releases/latest/download/DATOfferBuilder-Windows-x64.zip)** · [Website](https://rht2030.github.io/DATOfferBuilder/) · [Release notes and checksum](https://github.com/RHT2030/DATOfferBuilder/releases/latest) · [Build from source](#build-from-source)
 
 ![Example load showing the route, schedule, deadhead, rate controls and offer preview](docs/review.png)
 
