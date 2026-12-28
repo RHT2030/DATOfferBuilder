@@ -40,3 +40,9 @@ _internal/
 *.dll
 *.pyd
 Thumbs.db
+
+# Reviewed site artwork and previews only
+!website/media/road.webp
+!website/media/ink.webp
+!website/media/review.webp
+!website/media/view-[1-5].webp
